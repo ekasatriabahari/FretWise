@@ -1,10 +1,11 @@
-import { AudioWaveform, LayoutDashboard, ClipboardCheck, BookOpen, Guitar, ChevronRight, Sparkles, GraduationCap } from 'lucide-react'
+import { AudioWaveform, LayoutDashboard, ClipboardCheck, BookOpen, Guitar, ChevronRight, Sparkles, GraduationCap, MessageCircle } from 'lucide-react'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const links = [
   { id: 'home', label: 'overview', icon: LayoutDashboard },
   { id: 'assessment', label: 'assessment', icon: ClipboardCheck },
   { id: 'learn', label: 'learn', icon: GraduationCap },
+  { id: 'tutor', label: 'tutor', icon: MessageCircle },
   { id: 'curriculum', label: 'curriculum', icon: BookOpen },
   { id: 'practice', label: 'practice', icon: Guitar },
 ]
