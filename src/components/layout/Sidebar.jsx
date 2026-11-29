@@ -1,4 +1,4 @@
-import { AudioWaveform, LayoutDashboard, ClipboardCheck, BookOpen, Guitar, ChevronRight, Sparkles, GraduationCap, MessageCircle } from 'lucide-react'
+import { AudioWaveform, LayoutDashboard, ClipboardCheck, BookOpen, Guitar, ChevronRight, Sparkles, GraduationCap, MessageCircle, Music2 } from 'lucide-react'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const links = [
@@ -8,6 +8,7 @@ const links = [
   { id: 'tutor', label: 'tutor', icon: MessageCircle },
   { id: 'curriculum', label: 'curriculum', icon: BookOpen },
   { id: 'practice', label: 'practice', icon: Guitar },
+  { id: 'solo', label: 'solo', icon: Music2 },
 ]
 
 export default function Sidebar({ page, onNavigate }) {
