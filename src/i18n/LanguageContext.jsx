@@ -6,7 +6,7 @@ const STORAGE_KEY = 'fretwise.language.v1'
 const messages = {
   en: {
     language: 'Language', english: 'English', indonesian: 'Bahasa Indonesia', search: 'Search', notifications: 'Notifications', brandTagline: 'Play beyond the patterns',
-    overview: 'Overview', assessment: 'Skill assessment', curriculum: 'My curriculum', practice: 'Fretboard lab', learn: 'Learn',
+    overview: 'Overview', assessment: 'Skill assessment', curriculum: 'My curriculum', practice: 'Fretboard lab', learn: 'Learn', tutor: 'AI Tutor',
     workspace: 'Your workspace', findBreakthrough: 'Find your next breakthrough', focusedPractice: 'A little focused practice beats another hour of noodling.', checkSkills: 'Check your skills', prototype: 'Prototype · v0.2',
     home: 'Home', assess: 'Assess', plan: 'Plan',
     workspaceLabel: 'YOUR PERSONAL GUITAR WORKSPACE', heroTitle1: 'Good players practice.', heroTitle2: 'Great players connect.',
@@ -56,7 +56,7 @@ const messages = {
   },
   id: {
     language: 'Bahasa', english: 'English', indonesian: 'Bahasa Indonesia', search: 'Cari', notifications: 'Notifikasi', brandTagline: 'Bermain melampaui pola',
-    overview: 'Ringkasan', assessment: 'Evaluasi kemampuan', curriculum: 'Kurikulum saya', practice: 'Peta fretboard', learn: 'Belajar',
+    overview: 'Ringkasan', assessment: 'Evaluasi kemampuan', curriculum: 'Kurikulum saya', practice: 'Peta fretboard', learn: 'Belajar', tutor: 'Tutor AI',
     workspace: 'Ruang belajar', findBreakthrough: 'Temukan perkembangan berikutnya', focusedPractice: 'Latihan yang terarah lebih bermanfaat daripada bermain tanpa tujuan berjam-jam.', checkSkills: 'Evaluasi kemampuan', prototype: 'Prototipe · v0.2',
     home: 'Beranda', assess: 'Evaluasi', plan: 'Rencana',
     workspaceLabel: 'RUANG BELAJAR GITAR PRIBADIMU', heroTitle1: 'Pemain hebat berlatih.', heroTitle2: 'Pemain luar biasa memahami hubungan nada.',
