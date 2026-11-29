@@ -33,7 +33,7 @@ function buildInstructions(language, context) {
         }))
       : [],
     latestPitchAnalysis: context?.latestPitchAnalysis && typeof context.latestPitchAnalysis === 'object' ? {
-      note: /^[A-G](?:#|b)?$/.test(String(context.latestPitchAnalysis.note || '')) ? String(context.latestPitchAnalysis.note) : null,
+      note: /^[A-G](?:#|♯|b|♭)?$/.test(String(context.latestPitchAnalysis.note || '')) ? String(context.latestPitchAnalysis.note) : null,
       octave: Number.isInteger(context.latestPitchAnalysis.octave) && context.latestPitchAnalysis.octave >= -1 && context.latestPitchAnalysis.octave <= 8 ? context.latestPitchAnalysis.octave : null,
       frequency: Number.isFinite(context.latestPitchAnalysis.frequency) && context.latestPitchAnalysis.frequency >= 65 && context.latestPitchAnalysis.frequency <= 1000 ? context.latestPitchAnalysis.frequency : null,
       cents: Number.isFinite(context.latestPitchAnalysis.cents) ? Math.max(-100, Math.min(100, context.latestPitchAnalysis.cents)) : null,
