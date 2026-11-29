@@ -11,6 +11,7 @@ export default function RealtimeVoicePanel({ language, learnerContext, latestPit
   const [selectedDevice, setSelectedDevice] = useState('')
   const [transcript, setTranscript] = useState([])
   const [muted, setMuted] = useState(false)
+  const [channelReady, setChannelReady] = useState(false)
   const peerRef = useRef(null)
   const streamRef = useRef(null)
   const channelRef = useRef(null)
@@ -49,6 +50,7 @@ export default function RealtimeVoicePanel({ language, learnerContext, latestPit
     streamRef.current = null
     if (audioRef.current) audioRef.current.srcObject = null
     setMuted(false)
+    setChannelReady(false)
     setStatus('idle')
   }
 
@@ -126,6 +128,8 @@ export default function RealtimeVoicePanel({ language, learnerContext, latestPit
       localStream.getTracks().forEach(track => peer.addTrack(track, localStream))
       const channel = peer.createDataChannel('oai-events')
       channelRef.current = channel
+      channel.onopen = () => setChannelReady(true)
+      channel.onclose = () => setChannelReady(false)
       channel.onmessage = event => {
         try {
           const payload = JSON.parse(event.data)
@@ -210,7 +214,7 @@ export default function RealtimeVoicePanel({ language, learnerContext, latestPit
       </div>
     </div>
 
-    {latestPitchAnalysis && <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-400/20 bg-blue-400/[.05] p-3"><div><div className="text-[10px] font-semibold uppercase tracking-wider text-blue-300">{id ? "Hasil pitch dari Practice Lab" : "Practice Lab pitch result"}</div><div className="mt-1 text-sm font-semibold text-zinc-100">{latestPitchAnalysis.note}{latestPitchAnalysis.octave} · {latestPitchAnalysis.frequency} Hz · {latestPitchAnalysis.cents > 0 ? "+" : ""}{latestPitchAnalysis.cents} cents</div></div><button onClick={sharePitchReading} disabled={status !== "connected" || channelRef.current?.readyState !== "open"} className="rounded-lg bg-blue-400/10 px-3 py-2 text-xs text-blue-200 hover:bg-blue-400/15 disabled:opacity-40">{copy.sharePitch}</button></div>}
+    {latestPitchAnalysis && <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-400/20 bg-blue-400/[.05] p-3"><div><div className="text-[10px] font-semibold uppercase tracking-wider text-blue-300">{id ? "Hasil pitch dari Practice Lab" : "Practice Lab pitch result"}</div><div className="mt-1 text-sm font-semibold text-zinc-100">{latestPitchAnalysis.note}{latestPitchAnalysis.octave} · {latestPitchAnalysis.frequency} Hz · {latestPitchAnalysis.cents > 0 ? "+" : ""}{latestPitchAnalysis.cents} cents</div></div><button onClick={sharePitchReading} disabled={status !== "connected" || !channelReady} className="rounded-lg bg-blue-400/10 px-3 py-2 text-xs text-blue-200 hover:bg-blue-400/15 disabled:opacity-40">{copy.sharePitch}</button></div>}
     {!latestPitchAnalysis && <p className="mb-4 text-[10px] text-zinc-600">{copy.noPitch}</p>}
     <div className="rounded-xl border border-white/[.07] p-3">
       <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-500"><Volume2 size={13}/>{id ? 'Transkrip percakapan' : 'Conversation transcript'}</div>
