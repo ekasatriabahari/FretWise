@@ -60,6 +60,8 @@ src/
   App.jsx
   index.css
   main.jsx
+api/
+  tutor/       chat.js (Vercel-compatible serverless endpoint)
 ```
 
 ## Audio input prototype
@@ -73,7 +75,7 @@ src/
 - Teach musical connections, not isolated shapes.
 - Assessment scoring is deterministic and local.
 - Language preference and assessment history are stored in browser localStorage.
-- AI credentials must remain on a future server; never expose secret API keys in Vite client variables.
+- AI credentials must remain on the server; never expose secret API keys in Vite client variables.
 - Adaptive recommendations are local heuristics, not AI-generated diagnoses. They use saved exercise scores and do not yet change exercise difficulty automatically.
 - The chat tutor currently receives learner summaries and typed/transcribed messages, not live guitar audio. Browser speech recognition is optional and varies by browser. Instrument pitch analysis remains a separate Practice Lab workflow.
 - The AI Tutor API is implemented as a Vercel-compatible serverless function at `/api/tutor/chat`. Set `OPENAI_API_KEY` and optionally `OPENAI_MODEL` in the server/deployment environment. Never prefix the secret with `VITE_`. `APP_ORIGIN` is optional for an explicitly allowed separate frontend origin. The endpoint uses the OpenAI Responses API with `store: false`, validates message sizes, and applies a best-effort per-instance IP rate limit; API usage is billed by OpenAI. Local Vite preview does not execute serverless functions, so the endpoint must be deployed on a compatible host or proxied to a separate backend.
