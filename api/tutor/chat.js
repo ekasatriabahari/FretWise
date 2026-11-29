@@ -17,10 +17,21 @@ function buildInstructions(language, context) {
     ? 'Jawab dalam Bahasa Indonesia yang alami. Istilah musik seperti chord, scale, fret, root, interval, dan chord tone boleh tetap dalam istilah Inggris, lalu jelaskan artinya.'
     : 'Answer in clear, natural English.'
   const safeContext = {
-    assessmentPercentage: Number.isFinite(context?.assessmentPercentage) ? context.assessmentPercentage : null,
-    assessmentPillars: Array.isArray(context?.assessmentPillars) ? context.assessmentPillars.slice(0, 4) : [],
-    adaptiveFocus: typeof context?.adaptiveFocus === 'string' ? context.adaptiveFocus.slice(0, 120) : null,
-    recentPractice: Array.isArray(context?.recentPractice) ? context.recentPractice.slice(0, 5) : [],
+    assessmentPercentage: Number.isFinite(context?.assessmentPercentage) ? Math.max(0, Math.min(100, context.assessmentPercentage)) : null,
+    assessmentPillars: Array.isArray(context?.assessmentPillars)
+      ? context.assessmentPillars.slice(0, 4).map(item => ({
+          name: String(item?.name || '').replace(/[\r\n]/g, ' ').slice(0, 80),
+          percentage: Number.isFinite(item?.percentage) ? Math.max(0, Math.min(100, item.percentage)) : null,
+        }))
+      : [],
+    adaptiveFocus: typeof context?.adaptiveFocus === 'string' ? context.adaptiveFocus.replace(/[\r\n]/g, ' ').slice(0, 120) : null,
+    recentPractice: Array.isArray(context?.recentPractice)
+      ? context.recentPractice.slice(0, 5).map(item => ({
+          type: String(item?.type || '').slice(0, 40),
+          score: Number.isFinite(item?.score) ? item.score : null,
+          total: Number.isFinite(item?.total) ? item.total : null,
+        }))
+      : [],
   }
   return `You are FretWise, "The Patient Guitar Mentor", an expert and encouraging guitar tutor.
 ${languageRule}
@@ -39,9 +50,36 @@ Start from the learner's demonstrated needs when relevant, but do not treat a si
 }
 
 export default async function handler(req, res) {
+  const origin = req.headers.origin
+  const allowedOrigin = process.env.APP_ORIGIN
+  if (allowedOrigin && origin && origin !== allowedOrigin) return json(res, 403, { error: 'Origin not allowed.' })
+  if (allowedOrigin && origin === allowedOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', allowedOrigin)
+    res.setHeader('Vary', 'Origin')
+  }
+  if (req.method === 'OPTIONS') {
+    if (allowedOrigin && origin === allowedOrigin) {
+      res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+    }
+    res.statusCode = 204
+    return res.end()
+  }
   if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' })
   if (!process.env.OPENAI_API_KEY) return json(res, 503, { error: 'AI tutor is not configured yet. Add OPENAI_API_KEY to the server environment.' })
 
+  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim()
+  const now = Date.now()
+  const bucket = requestCounts.get(ip)
+  if (!bucket || now - bucket.startedAt >= RATE_WINDOW_MS) requestCounts.set(ip, { startedAt: now, count: 1 })
+  else if (bucket.count >= RATE_LIMIT) return json(res, 429, { error: 'Too many tutor requests. Please wait a minute and try again.' })
+  else bucket.count += 1
+  if (requestCounts.size > 5000) {
+    for (const [key, value] of requestCounts) if (now - value.startedAt >= RATE_WINDOW_MS) requestCounts.delete(key)
+  }
+
+  const contentLength = Number(req.headers['content-length'] || 0)
+  if (contentLength > 24_000) return json(res, 413, { error: 'Tutor request is too large.' })
   const body = req.body && typeof req.body === 'object' ? req.body : {}
   const language = body.language === 'id' ? 'id' : 'en'
   const messages = Array.isArray(body.messages) ? body.messages.slice(-MAX_MESSAGES) : []
