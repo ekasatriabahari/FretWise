@@ -15,8 +15,9 @@ FretWise is a bilingual (Bahasa Indonesia and English) guitar-learning workspace
 - First interactive note challenge: play a generated D4 reference tone, then play D4 on the 2nd string, 3rd fret; browser compares the incoming pitch against the target.
 - Five-round practical note assessment: identify the exact string/fret for a randomized note, then verify the played pitch through microphone or USB audio input. Results and attempts are shown for the current session.
 - Four-round chord-tone assessment: hear a synthesized Dm7–G7 progression, locate the 3rd or 7th of each chord at the exact string/fret/octave, and verify the played pitch through audio input.
+- Guided Playing Session: a five-step, bilingual guided exercise with generated reference tones, guitar/USB pitch capture, short stability confirmation, and a saved session score.
 - Five-round ear-training exercise: listen to generated ascending interval pairs, identify the interval by ear, replay each example, and receive immediate feedback in Indonesian or English.
-- Local practice progress tracking: save completed note-location, chord-tone, and ear-training sessions, show recent history and average accuracy on the dashboard (up to 50 sessions).
+- Local practice progress tracking: save completed note-location, chord-tone, ear-training, and guided-playing sessions, show recent history and average accuracy on the dashboard (up to 50 sessions).
 - First deterministic adaptive-learning recommendations: analyze up to five recent sessions per exercise, identify the weakest practice area, and suggest a focused next activity. Requires at least two sessions before flagging an area as needing attention; three strong sessions are required for a consistently-strong label.
 - AI Tutor: lesson-aware Indonesian/English text chat using the OpenAI Responses API, plus a Realtime Voice mode using WebRTC for two-way speech conversations. The backend mints short-lived client secrets; the main API key stays server-side. Voice mode supports selecting microphone / USB audio input when exposed by the browser and shows conversation transcripts. A learner can explicitly share a single monophonic pitch estimate from Practice Lab into either tutor mode; raw guitar audio is not yet analyzed by the voice tutor.
 
@@ -49,7 +50,7 @@ src/
   components/
     assessment/  AssessmentQuiz.jsx
     fretboard/   Fretboard.jsx
-    practice/    NoteLocationChallenge.jsx, ChordToneChallenge.jsx, EarTrainingChallenge.jsx
+    practice/    NoteLocationChallenge.jsx, ChordToneChallenge.jsx, EarTrainingChallenge.jsx, GuidedPlayingSession.jsx
     tutor/       RealtimeVoicePanel.jsx
     layout/      AppLayout.jsx, Sidebar.jsx
   data/          quizData.js, curriculumData.js, lessonData.js
