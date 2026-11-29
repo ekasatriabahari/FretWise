@@ -4,6 +4,7 @@ import Fretboard from '../components/fretboard/Fretboard'
 import NoteLocationChallenge from '../components/practice/NoteLocationChallenge'
 import ChordToneChallenge from '../components/practice/ChordToneChallenge'
 import EarTrainingChallenge from '../components/practice/EarTrainingChallenge'
+import GuidedPlayingSession from '../components/practice/GuidedPlayingSession'
 import { NOTES } from '../utils/guitarTheory'
 import { useLanguage } from '../i18n/LanguageContext'
 import { usePitchDetection } from '../hooks/usePitchDetection'
@@ -107,6 +108,8 @@ export default function PracticePage({ onPracticeComplete, onSharePitchAnalysis 
     <ChordToneChallenge frequency={frequency} level={level} status={status} onStartListening={start} onStopListening={stop} onComplete={onPracticeComplete}/>
 
     <EarTrainingChallenge onComplete={onPracticeComplete}/>
+
+    <GuidedPlayingSession frequency={frequency} note={note} level={level} status={status} onStartListening={start} onStopListening={stop} onComplete={onPracticeComplete}/>
 
     <section className="panel rounded-2xl p-5 sm:p-6">
       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.16em] text-amber-300"><Target size={14}/>{t('noteChallenge')}</div>
