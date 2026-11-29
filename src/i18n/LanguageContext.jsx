@@ -107,7 +107,7 @@ const messages = {
     markComplete: 'Tandai materi selesai', completed: 'Materi selesai', lessonProgress: 'Progres materi', methodNote: 'FretWise tidak mengutamakan kecepatan daripada pemahaman. Lanjutkan ketika kamu mampu menjelaskan, mendengar, dan menggunakan konsep tersebut saat bermain.',
     priorityBadge: 'Materi yang disarankan berikutnya', noAssessment: 'Ikuti evaluasi kemampuan agar materi berikutnya dapat disesuaikan dengan kebutuhanmu.',
     guidedSession: 'SESI BERMAIN TERPANDU', guidedSessionTitle: 'Mainkan satu nada demi satu nada.', guidedSessionCopy: 'Ikuti lima target musikal. Dengarkan nada referensi, mainkan pada gitar, lalu biarkan FretWise memastikan pitch stabil sebelum lanjut.', guidedTarget: 'Target saat ini', guidedReference: 'Dengarkan referensi', guidedStart: 'Mulai mendengarkan', guidedRetry: 'Coba input audio lagi', guidedWaiting: 'Aktifkan input audio untuk memulai.', guidedListening: 'Mainkan nada target dan tahan dengan stabil.', guidedHold: 'Pitch sudah tepat. Pertahankan…', guidedStability: 'Tahan pitch target dengan stabil selama beberapa saat.', guidedCorrect: 'Target tercapai!', guidedCorrectCopy: 'Pitch terdeteksi stabil dalam rentang target. Tarik napas, lalu lanjutkan.', guidedNext: 'Target berikutnya', guidedProgress: 'Progres sesi', guidedFinished: 'Sesi terpandu selesai', guidedLimit: 'Pencocokan pitch bersifat monofonik dan perkiraan. Gunakan satu nada bersih; chord, distorsi kuat, dan input bising dapat mengganggu deteksi.',
-    solo: 'Solo & Melody Lab',
+    solo: 'Solo & Melodi',
     adaptiveTitle: 'PANDUAN LATIHAN ADAPTIF', adaptiveWaiting: 'Menunggu data latihan', openRecommendedPractice: 'Buka latihan',
   },
 }
