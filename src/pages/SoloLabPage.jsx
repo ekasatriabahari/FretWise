@@ -18,19 +18,22 @@ function playNotes(notes, duration = 0.34, waveform = 'triangle') {
   if (!AudioContextClass || !notes.length) return
   const context = new AudioContextClass()
   const now = context.currentTime
-  notes.forEach((midi, index) => {
-    const oscillator = context.createOscillator()
-    const gain = context.createGain()
+  notes.forEach((entry, index) => {
+    const chord = Array.isArray(entry) ? entry : [entry]
     const start = now + index * duration
-    oscillator.type = waveform
-    oscillator.frequency.value = 440 * Math.pow(2, (midi - 69) / 12)
-    gain.gain.setValueAtTime(0.0001, start)
-    gain.gain.exponentialRampToValueAtTime(0.12, start + 0.025)
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration * 0.9)
-    oscillator.connect(gain)
-    gain.connect(context.destination)
-    oscillator.start(start)
-    oscillator.stop(start + duration)
+    chord.forEach(midi => {
+      const oscillator = context.createOscillator()
+      const gain = context.createGain()
+      oscillator.type = waveform
+      oscillator.frequency.value = 440 * Math.pow(2, (midi - 69) / 12)
+      gain.gain.setValueAtTime(0.0001, start)
+      gain.gain.exponentialRampToValueAtTime(0.12 / Math.max(1, chord.length), start + 0.025)
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration * 0.9)
+      oscillator.connect(gain)
+      gain.connect(context.destination)
+      oscillator.start(start)
+      oscillator.stop(start + duration)
+    })
   })
   window.setTimeout(() => context.close().catch(() => {}), (notes.length * duration + 0.2) * 1000)
 }
@@ -52,7 +55,7 @@ export default function SoloLabPage() {
   useEffect(() => setMelody(starter), [starter])
 
   const updateMelody = (index, note) => setMelody(current => current.map((item, i) => i === index ? note : item))
-  const playBacking = () => playNotes(chords.flatMap(chord => getChordTones(chord).slice(0, 3).map(note => noteToMidi(note, 3))), 0.42, 'sine')
+  const playBacking = () => playNotes(chords.map(chord => getChordTones(chord).slice(0, 3).map(note => noteToMidi(note, 3))), 0.9, 'sine')
   const playPhrase = () => playNotes(melody.map(note => noteToMidi(note, 4)), 0.28, 'triangle')
   const playCombined = () => playNotes(melody.map((note, index) => noteToMidi(note, 4)), 0.36, 'triangle')
 
