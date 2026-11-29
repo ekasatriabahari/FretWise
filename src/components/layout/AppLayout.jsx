@@ -1,5 +1,5 @@
 import Sidebar from './Sidebar'
-import { AudioWaveform, Bell, Search, Command, LayoutDashboard, ClipboardCheck, BookOpen, Guitar, GraduationCap, Languages, MessageCircle } from 'lucide-react'
+import { AudioWaveform, Bell, Search, Command, LayoutDashboard, ClipboardCheck, BookOpen, Guitar, GraduationCap, Languages, MessageCircle, Music2 } from 'lucide-react'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const mobileLinks = [
@@ -9,9 +9,10 @@ const mobileLinks = [
   { id: 'tutor', label: 'tutor', icon: MessageCircle },
   { id: 'curriculum', label: 'plan', icon: BookOpen },
   { id: 'practice', label: 'practice', icon: Guitar },
+  { id: 'solo', label: 'solo', icon: Music2 },
 ]
 
-const pageLabels = { home: 'overview', assessment: 'assessment', curriculum: 'curriculum', practice: 'practice', learn: 'learn', tutor: 'tutor' }
+const pageLabels = { home: 'overview', assessment: 'assessment', curriculum: 'curriculum', practice: 'practice', learn: 'learn', tutor: 'tutor', solo: 'solo' }
 
 export default function AppLayout({ page, onNavigate, children }) {
   const { language, setLanguage, t } = useLanguage()
@@ -36,7 +37,7 @@ export default function AppLayout({ page, onNavigate, children }) {
         </header>
         <main className="mx-auto max-w-[1500px] px-5 py-7 sm:px-8 sm:py-9">{children}</main>
       </div>
-      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 border-t border-white/[.08] bg-[#0d0f15]/95 px-1 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur-xl lg:hidden">
+      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-7 border-t border-white/[.08] bg-[#0d0f15]/95 px-1 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur-xl lg:hidden">
         {mobileLinks.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => onNavigate(id)} className={`flex flex-col items-center gap-1 rounded-lg py-1.5 text-[10px] transition ${page === id ? 'text-amber-300' : 'text-zinc-500'}`}><Icon size={18}/>{t(label)}</button>)}
       </nav>
     </div>
