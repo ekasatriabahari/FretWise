@@ -1,5 +1,8 @@
 const MAX_MESSAGES = 12
 const MAX_MESSAGE_LENGTH = 1800
+const RATE_WINDOW_MS = 60_000
+const RATE_LIMIT = 12
+const requestCounts = new Map()
 
 function json(res, status, body) {
   res.statusCode = status
