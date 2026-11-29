@@ -19,7 +19,7 @@ export default function RealtimeVoicePanel({ language, learnerContext }) {
 
   const copy = {
     title: id ? 'Percakapan suara langsung' : 'Realtime voice conversation',
-    intro: id ? 'Bicara langsung dengan mentor gitar. Gunakan headset untuk mengurangi gema.' : 'Talk naturally with your guitar mentor. Use headphones to reduce echo.',
+    intro: id ? 'Bicara langsung dengan mentor gitar. Gunakan headset untuk mengurangi gema. Pilih mikrofon untuk berbicara; input USB yang hanya membawa suara gitar tidak cocok untuk percakapan.' : 'Talk naturally with your guitar mentor. Use headphones to reduce echo. Choose a microphone for speaking; a guitar-only USB input will not provide speech for a conversation.',
     find: id ? 'Cari input audio' : 'Find audio inputs',
     input: id ? 'Input mikrofon / USB' : 'Microphone / USB input',
     defaultInput: id ? 'Input default sistem' : 'System default input',
@@ -34,7 +34,7 @@ export default function RealtimeVoicePanel({ language, learnerContext }) {
     noDevices: id ? 'Tidak ada input audio yang ditemukan.' : 'No audio inputs found.',
     unsupported: id ? 'Browser ini belum mendukung WebRTC atau input audio.' : 'This browser does not support WebRTC or audio input.',
     genericError: id ? 'Tidak dapat memulai sesi suara. Periksa koneksi dan konfigurasi server.' : 'Could not start the voice session. Check the connection and server configuration.',
-    audioNote: id ? 'Audio mikrofon dikirim ke model untuk percakapan. Pitch gitar tidak dinilai pada sesi ini.' : 'Microphone audio is sent to the model for conversation. Guitar pitch is not graded in this session.',
+    audioNote: id ? 'Audio mikrofon dikirim ke model untuk percakapan. Input USB gitar tidak dinilai pitch-nya; gunakan Practice Lab untuk analisis nada.' : 'Microphone audio is sent to the model for conversation. A guitar-only USB feed is not pitch-graded; use Practice Lab for note analysis.',
   }
 
   const stopSession = () => {
