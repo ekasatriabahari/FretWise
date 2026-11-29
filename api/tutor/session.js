@@ -14,11 +14,11 @@ function safeContext(context) {
     assessmentPercentage: Number.isFinite(context?.assessmentPercentage) ? Math.max(0, Math.min(100, context.assessmentPercentage)) : null,
     assessmentPillars: Array.isArray(context?.assessmentPillars)
       ? context.assessmentPillars.slice(0, 4).map(item => ({
-          name: String(item?.name || '').replace(/[\\r\\n]/g, ' ').slice(0, 80),
+          name: String(item?.name || '').replace(/[\r\n]/g, ' ').slice(0, 80),
           percentage: Number.isFinite(item?.percentage) ? Math.max(0, Math.min(100, item.percentage)) : null,
         }))
       : [],
-    adaptiveFocus: typeof context?.adaptiveFocus === 'string' ? context.adaptiveFocus.replace(/[\\r\\n]/g, ' ').slice(0, 120) : null,
+    adaptiveFocus: typeof context?.adaptiveFocus === 'string' ? context.adaptiveFocus.replace(/[\r\n]/g, ' ').slice(0, 120) : null,
     recentPractice: Array.isArray(context?.recentPractice)
       ? context.recentPractice.slice(0, 5).map(item => ({
           type: String(item?.type || '').slice(0, 40),
