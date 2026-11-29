@@ -126,7 +126,7 @@ export default function TutorPage({ assessmentResult, practiceHistory = [], onNa
       <header className="flex items-center justify-between gap-3 border-b border-white/[.07] p-4 sm:p-5">
         <div className="flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-amber-400/10 text-amber-300"><Bot size={21}/></div><div><h1 className="font-semibold">FretWise AI Tutor</h1><p className="mt-0.5 text-[11px] text-zinc-500">{id ? 'Mentor gitar personal · Indonesia / English' : 'Personal guitar mentor · English / Indonesian'}</p></div></div>
         <div className="flex items-center gap-1">
-          <button onClick={() => { setVoiceEnabled(value => !value); if (voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel() }} title={id ? 'Aktifkan/nonaktifkan suara jawaban' : 'Toggle spoken replies'} className="rounded-lg p-2 text-zinc-400 hover:bg-white/[.06]"><Volume2 size={16} className={voiceEnabled ? 'text-amber-300' : ''}/></button>
+          <button onClick={() => { setVoiceEnabled(value => !value); if (voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel() }} title={id ? 'Aktifkan/nonaktifkan suara jawaban' : 'Toggle spoken replies'} className="rounded-lg p-2 text-zinc-400 hover:bg-white/[.06]">{voiceEnabled ? <Volume2 size={16} className={speaking ? 'animate-pulse text-amber-300' : 'text-amber-300'}/> : <VolumeX size={16}/>}</button>
           <button onClick={resetChat} disabled={sending} title={id ? 'Mulai percakapan baru' : 'New conversation'} className="rounded-lg p-2 text-zinc-400 hover:bg-white/[.06] disabled:opacity-40"><Trash2 size={16}/></button>
         </div>
       </header>
