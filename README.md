@@ -35,6 +35,7 @@ The aim is musical understanding and application, not memorizing shapes or maxim
 - Tailwind CSS v4
 - lucide-react
 - Web Audio API for live input capture, initial monophonic pitch estimation, and generated reference tones
+- WebRTC + OpenAI Realtime API for browser-based two-way voice tutoring
 
 ## Getting started
 ```bash
@@ -49,6 +50,7 @@ src/
     assessment/  AssessmentQuiz.jsx
     fretboard/   Fretboard.jsx
     practice/    NoteLocationChallenge.jsx, ChordToneChallenge.jsx, EarTrainingChallenge.jsx
+    tutor/       RealtimeVoicePanel.jsx
     layout/      AppLayout.jsx, Sidebar.jsx
   data/          quizData.js, curriculumData.js, lessonData.js
   i18n/          LanguageContext.jsx
