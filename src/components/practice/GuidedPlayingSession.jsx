@@ -125,6 +125,7 @@ export default function GuidedPlayingSession({ frequency, note, level, status, o
             <button onClick={() => playReference(task.midi)} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2.5 text-xs font-medium text-zinc-200 hover:border-amber-300/40"><Headphones size={14}/>{t('guidedReference')}</button>
             {stage === 'ready' && <button onClick={() => { stableRef.current = 0; setStableCount(0); setStage('playing'); onStartListening() }} disabled={status === 'requesting'} className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-3 py-2.5 text-xs font-semibold text-[#17130a] disabled:opacity-50"><Mic size={13}/>{t('guidedStart')}</button>}
             {stage === 'playing' && status === 'listening' && <button onClick={() => { onStopListening(); setStage('ready') }} className="rounded-lg border border-white/10 px-3 py-2.5 text-xs text-zinc-300">{t('stopListening')}</button>}
+            {stage === 'playing' && status !== 'listening' && <button onClick={onStartListening} disabled={status === 'requesting'} className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-3 py-2.5 text-xs font-semibold text-[#17130a] disabled:opacity-50"><Mic size={13}/>{t('guidedRetry')}</button>}
           </div>
           {stage === 'playing' && <div className="mt-4 rounded-lg bg-white/[.035] p-3">
             <div className="flex items-center gap-2 text-xs text-zinc-300"><Music2 size={14}/>{statusMessage}</div>
