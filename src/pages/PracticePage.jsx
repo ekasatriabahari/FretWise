@@ -15,7 +15,7 @@ const modes = {
   'Mixolydian': [0, 2, 4, 5, 7, 9, 10],
 }
 
-export default function PracticePage({ onPracticeComplete }) {
+export default function PracticePage({ onPracticeComplete, onSharePitchAnalysis }) {
   const { language, t } = useLanguage()
   const [mode, setMode] = useState('Minor pentatonic')
   const [root, setRoot] = useState('A')
@@ -97,6 +97,7 @@ export default function PracticePage({ onPracticeComplete }) {
             <div className={`mt-2 text-[10px] font-medium ${isInTune ? 'text-emerald-300' : 'text-zinc-500'}`}>{centsLabel}</div>
           </div>
           <div className="mt-3 h-1 w-full max-w-xs overflow-hidden rounded-full bg-white/[.06]"><div className="h-full rounded-full bg-blue-400 transition-all" style={{ width: `${level}%` }}/></div>
+          {note && status === 'listening' && level > 5 && <button onClick={() => onSharePitchAnalysis?.({ note: note.name, octave: note.octave, cents: note.cents, frequency: Number(frequency.toFixed(2)), level, source: 'Practice Lab monophonic pitch detector', capturedAt: new Date().toISOString() })} className="mt-4 rounded-lg bg-amber-400 px-4 py-2.5 text-xs font-semibold text-[#17130a] hover:bg-amber-300">{language === 'id' ? 'Kirim hasil nada ke AI Tutor' : 'Share pitch reading with AI Tutor'}</button>}
         </div>
       </div>
     </section>
