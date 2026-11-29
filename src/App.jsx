@@ -5,6 +5,7 @@ import AssessmentPage from './pages/AssessmentPage'
 import CurriculumPage from './pages/CurriculumPage'
 import PracticePage from './pages/PracticePage'
 import LearnPage from './pages/LearnPage'
+import TutorPage from './pages/TutorPage'
 import { LanguageProvider } from './i18n/LanguageContext'
 import { readAssessmentHistory, saveAssessmentResult } from './utils/assessmentStorage'
 import { readPracticeHistory, savePracticeResult } from './utils/practiceStorage'
@@ -32,6 +33,7 @@ function FretWiseApp() {
       {page === 'curriculum' && <CurriculumPage assessmentResult={assessmentResult} />}
       {page === 'practice' && <PracticePage onPracticeComplete={completePractice} />}
       {page === 'learn' && <LearnPage onNavigate={setPage} />}
+      {page === 'tutor' && <TutorPage assessmentResult={assessmentResult} practiceHistory={practiceHistory} onNavigate={setPage} />}
     </AppLayout>
   )
 }
