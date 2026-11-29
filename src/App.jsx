@@ -14,10 +14,16 @@ function FretWiseApp() {
   const [page, setPage] = useState('home')
   const [assessmentHistory, setAssessmentHistory] = useState(() => readAssessmentHistory())
   const [practiceHistory, setPracticeHistory] = useState(() => readPracticeHistory())
+  const [latestPitchAnalysis, setLatestPitchAnalysis] = useState(null)
   const assessmentResult = assessmentHistory[0] ?? null
 
   const completePractice = (result) => {
     setPracticeHistory(savePracticeResult(result))
+  }
+
+  const sharePitchAnalysis = (reading) => {
+    setLatestPitchAnalysis(reading)
+    setPage('tutor')
   }
 
   const completeAssessment = (result) => {
@@ -31,9 +37,9 @@ function FretWiseApp() {
       {page === 'home' && <HomePage onNavigate={setPage} assessmentResult={assessmentResult} assessmentHistory={assessmentHistory} practiceHistory={practiceHistory} />}
       {page === 'assessment' && <AssessmentPage onComplete={completeAssessment} onNavigate={setPage} />}
       {page === 'curriculum' && <CurriculumPage assessmentResult={assessmentResult} />}
-      {page === 'practice' && <PracticePage onPracticeComplete={completePractice} />}
+      {page === 'practice' && <PracticePage onPracticeComplete={completePractice} onSharePitchAnalysis={sharePitchAnalysis} />}
       {page === 'learn' && <LearnPage onNavigate={setPage} />}
-      {page === 'tutor' && <TutorPage assessmentResult={assessmentResult} practiceHistory={practiceHistory} onNavigate={setPage} />}
+      {page === 'tutor' && <TutorPage assessmentResult={assessmentResult} practiceHistory={practiceHistory} latestPitchAnalysis={latestPitchAnalysis} onNavigate={setPage} />}
     </AppLayout>
   )
 }
