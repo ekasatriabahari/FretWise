@@ -51,11 +51,9 @@ export function createStarterMelody(chords, scaleNotes) {
   const melody = []
   chords.forEach((chord, index) => {
     const tones = getChordTones(chord)
-    const landing = tones.find(note => scaleNotes.includes(note)) || scaleNotes[0]
-    const color = tones.find(note => note !== landing && scaleNotes.includes(note)) || scaleNotes[(index + 2) % scaleNotes.length]
-    const passing = scaleNotes[(scaleNotes.indexOf(landing) + 1) % scaleNotes.length]
-    melody.push(landing, passing)
-    melody.push(color, landing)
+    const landing = tones[1] && scaleNotes.includes(tones[1]) ? tones[1] : (tones[0] && scaleNotes.includes(tones[0]) ? tones[0] : scaleNotes[0])
+    const color = tones[2] && scaleNotes.includes(tones[2]) ? tones[2] : scaleNotes[(scaleNotes.indexOf(landing) + 2) % scaleNotes.length]
+    melody.push(landing, color)
   })
   return melody.slice(0, 8)
 }
