@@ -3,7 +3,7 @@ import { AudioLines, LoaderCircle, Mic, MicOff, Phone, PhoneOff, RefreshCw, Volu
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
 
-export default function RealtimeVoicePanel({ language, learnerContext }) {
+export default function RealtimeVoicePanel({ language, learnerContext, latestPitchAnalysis = null }) {
   const id = language === 'id'
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
@@ -34,7 +34,10 @@ export default function RealtimeVoicePanel({ language, learnerContext }) {
     noDevices: id ? 'Tidak ada input audio yang ditemukan.' : 'No audio inputs found.',
     unsupported: id ? 'Browser ini belum mendukung WebRTC atau input audio.' : 'This browser does not support WebRTC or audio input.',
     genericError: id ? 'Tidak dapat memulai sesi suara. Periksa koneksi dan konfigurasi server.' : 'Could not start the voice session. Check the connection and server configuration.',
-    audioNote: id ? 'Audio mikrofon dikirim ke model untuk percakapan. Input USB gitar tidak dinilai pitch-nya; gunakan Practice Lab untuk analisis nada.' : 'Microphone audio is sent to the model for conversation. A guitar-only USB feed is not pitch-graded; use Practice Lab for note analysis.',
+    audioNote: id ? 'Audio mikrofon dikirim ke model untuk percakapan. Hasil pitch dari Practice Lab dapat dibagikan terpisah; suara gitar mentah tidak dinilai oleh sesi ini.' : 'Microphone audio is sent to the model for conversation. You can share a separate Practice Lab pitch result; raw guitar audio is not graded in this session.',
+    sharePitch: id ? 'Bagikan hasil nada terakhir' : 'Share latest pitch reading',
+    noPitch: id ? 'Belum ada hasil nada. Jalankan analisis di Practice Lab terlebih dahulu.' : 'No pitch reading yet. Run the detector in Practice Lab first.',
+    pitchShared: id ? 'Hasil pitch dikirim ke tutor.' : 'Pitch reading sent to the tutor.',
   }
 
   const stopSession = () => {
@@ -158,6 +161,19 @@ export default function RealtimeVoicePanel({ language, learnerContext }) {
     }
   }
 
+  const sharePitchReading = () => {
+    if (!latestPitchAnalysis || channelRef.current?.readyState !== 'open') return
+    const cents = Number(latestPitchAnalysis.cents) || 0
+    const reading = `Practice Lab pitch detector result (monophonic estimate, not a verified note judgment): ${latestPitchAnalysis.note}${latestPitchAnalysis.octave}, ${latestPitchAnalysis.frequency} Hz, ${cents > 0 ? '+' : ''}${cents} cents from the nearest equal-tempered note, signal level ${latestPitchAnalysis.level}/100. Captured at ${latestPitchAnalysis.capturedAt}. Please explain what this estimate means and suggest one practical intonation exercise. Do not claim to hear the guitar audio.`
+    channelRef.current.send(JSON.stringify({
+      type: 'conversation.item.create',
+      item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: reading }] },
+    }))
+    channelRef.current.send(JSON.stringify({ type: 'response.create' }))
+    setTranscript(items => [...items, { role: 'user', text: `${latestPitchAnalysis.note}${latestPitchAnalysis.octave} · ${latestPitchAnalysis.frequency} Hz · ${cents > 0 ? '+' : ''}${cents} cents (Practice Lab estimate)` }])
+    setError('')
+  }
+
   const toggleMute = () => {
     const next = !muted
     streamRef.current?.getAudioTracks().forEach(track => { track.enabled = !next })
@@ -194,6 +210,8 @@ export default function RealtimeVoicePanel({ language, learnerContext }) {
       </div>
     </div>
 
+    {latestPitchAnalysis && <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-400/20 bg-blue-400/[.05] p-3"><div><div className="text-[10px] font-semibold uppercase tracking-wider text-blue-300">{id ? "Hasil pitch dari Practice Lab" : "Practice Lab pitch result"}</div><div className="mt-1 text-sm font-semibold text-zinc-100">{latestPitchAnalysis.note}{latestPitchAnalysis.octave} · {latestPitchAnalysis.frequency} Hz · {latestPitchAnalysis.cents > 0 ? "+" : ""}{latestPitchAnalysis.cents} cents</div></div><button onClick={sharePitchReading} disabled={status !== "connected" || channelRef.current?.readyState !== "open"} className="rounded-lg bg-blue-400/10 px-3 py-2 text-xs text-blue-200 hover:bg-blue-400/15 disabled:opacity-40">{copy.sharePitch}</button></div>}
+    {!latestPitchAnalysis && <p className="mb-4 text-[10px] text-zinc-600">{copy.noPitch}</p>}
     <div className="rounded-xl border border-white/[.07] p-3">
       <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-500"><Volume2 size={13}/>{id ? 'Transkrip percakapan' : 'Conversation transcript'}</div>
       <div className="mt-2 max-h-44 space-y-2 overflow-y-auto">
