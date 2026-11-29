@@ -19,7 +19,7 @@ FretWise is a bilingual (Bahasa Indonesia and English) guitar-learning workspace
 - Five-round ear-training exercise: listen to generated ascending interval pairs, identify the interval by ear, replay each example, and receive immediate feedback in Indonesian or English.
 - Local practice progress tracking: save completed note-location, chord-tone, ear-training, and guided-playing sessions, show recent history and average accuracy on the dashboard (up to 50 sessions).
 - First deterministic adaptive-learning recommendations: analyze up to five recent sessions per exercise, identify the weakest practice area, and suggest a focused next activity. Requires at least two sessions before flagging an area as needing attention; three strong sessions are required for a consistently-strong label.
-- AI Tutor: lesson-aware Indonesian/English text chat using the OpenAI Responses API, plus a Realtime Voice mode using WebRTC for two-way speech conversations. The backend mints short-lived client secrets; the main API key stays server-side. Voice mode supports selecting microphone / USB audio input when exposed by the browser and shows conversation transcripts. A learner can explicitly share a single monophonic pitch estimate from Practice Lab into either tutor mode; raw guitar audio is not yet analyzed by the voice tutor.
+- Solo & Melody Lab: genre-inspired melodic metal, groove metal, Indonesian melodic rock, and modern metal pathways; chord progression presets transposed to any root; scale/chord-tone analysis; editable eight-note melody builder; synthesized progression and melody playback; 17-fret scale map; and technique primers for alternate picking, legato, bending/vibrato, sweep picking, tapping, and rhythmic phrasing. All generated learning phrases are original rather than copied artist solos.\n- AI Tutor: lesson-aware Indonesian/English text chat using the OpenAI Responses API, plus a Realtime Voice mode using WebRTC for two-way speech conversations. The backend mints short-lived client secrets; the main API key stays server-side. Voice mode supports selecting microphone / USB audio input when exposed by the browser and shows conversation transcripts. A learner can explicitly share a single monophonic pitch estimate from Practice Lab into either tutor mode; raw guitar audio is not yet analyzed by the voice tutor.
 
 ## Teaching method
 Every lesson follows five connected stages:
@@ -56,9 +56,9 @@ src/
   data/          quizData.js, curriculumData.js, lessonData.js
   i18n/          LanguageContext.jsx
   pages/         HomePage.jsx, AssessmentPage.jsx, CurriculumPage.jsx,
-                 PracticePage.jsx, LearnPage.jsx, TutorPage.jsx
+                 PracticePage.jsx, LearnPage.jsx, TutorPage.jsx, SoloLabPage.jsx
   hooks/         usePitchDetection.js
-  utils/         guitarTheory.js, quizScoring.js, assessmentInsights.js,
+  utils/         guitarTheory.js, soloTheory.js, quizScoring.js, assessmentInsights.js,
                  assessmentStorage.js
   App.jsx
   index.css
@@ -88,5 +88,5 @@ api/
 2. Expand practical assessment with saved progress, more chord progressions, and adaptive ear training.
 3. Interactive theory and lesson practice engine.
 4. Personalized AI curriculum generation.
-5. Expand the Realtime voice tutor with lesson-aware actions and verified guitar-analysis handoff.
-6. Improve guitar audio analysis, calibrate latency, and add scored playing feedback.
+5. Expand Solo Lab with custom chord progression entry, tempo/rhythm editing, backing-track export, and AI-guided phrase feedback.\n6. Expand the Realtime voice tutor with lesson-aware actions and verified guitar-analysis handoff.
+7. Improve guitar audio analysis, calibrate latency, and add scored playing feedback.
