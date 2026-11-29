@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Bot, Mic, MicOff, Send, Sparkles, Volume2, VolumeX, Trash2, LoaderCircle, MessageCircle, Guitar, BookOpen, Target } from 'lucide-react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { analyzeLearningProgress } from '../utils/adaptiveLearning'
+import RealtimeVoicePanel from '../components/tutor/RealtimeVoicePanel'
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
 const QUICK_PROMPTS = {
@@ -24,6 +25,16 @@ export default function TutorPage({ assessmentResult, practiceHistory = [], onNa
   const { language } = useLanguage()
   const id = language === 'id'
   const adaptive = analyzeLearningProgress(practiceHistory, language)
+  const [voiceMode, setVoiceMode] = useState(false)
+  const pillars = assessmentResult?.pillars
+    ? Object.entries(assessmentResult.pillars).map(([name, value]) => ({ name, percentage: value.percentage }))
+    : []
+  const learnerContext = {
+    assessmentPercentage: assessmentResult?.percentage ?? null,
+    assessmentPillars: pillars,
+    adaptiveFocus: adaptive.hasData ? adaptive.title : null,
+    recentPractice: practiceHistory.slice(0, 5).map(item => ({ type: item.type, score: item.score, total: item.total })),
+  }
   const [messages, setMessages] = useState(() => [{ role: 'assistant', content: makeGreeting(language, assessmentResult, adaptive) }])
   const [draft, setDraft] = useState('')
   const [sending, setSending] = useState(false)
@@ -61,15 +72,6 @@ export default function TutorPage({ assessmentResult, practiceHistory = [], onNa
     setDraft('')
     setError('')
     setSending(true)
-    const pillars = assessmentResult?.pillars
-      ? Object.entries(assessmentResult.pillars).map(([name, value]) => ({ name, percentage: value.percentage }))
-      : []
-    const learnerContext = {
-      assessmentPercentage: assessmentResult?.percentage ?? null,
-      assessmentPillars: pillars,
-      adaptiveFocus: adaptive.hasData ? adaptive.title : null,
-      recentPractice: practiceHistory.slice(0, 5).map(item => ({ type: item.type, score: item.score, total: item.total })),
-    }
     try {
       const response = await fetch(`${API_BASE}/api/tutor/chat`, {
         method: 'POST',
@@ -122,7 +124,11 @@ export default function TutorPage({ assessmentResult, practiceHistory = [], onNa
 
   const prompts = QUICK_PROMPTS[language]
   return <div className="mx-auto grid max-w-6xl gap-5 xl:grid-cols-[minmax(0,1fr)_280px]">
-    <section className="panel flex min-h-[70vh] flex-col overflow-hidden rounded-2xl">
+    <div className="flex justify-end gap-2 xl:col-span-2">
+      <button onClick={() => setVoiceMode(false)} className={`rounded-lg px-3 py-2 text-xs font-medium ${!voiceMode ? 'bg-amber-400 text-[#17130a]' : 'border border-white/[.09] text-zinc-400 hover:bg-white/[.05]'}`}>{id ? 'Chat teks' : 'Text chat'}</button>
+      <button onClick={() => setVoiceMode(true)} className={`rounded-lg px-3 py-2 text-xs font-medium ${voiceMode ? 'bg-amber-400 text-[#17130a]' : 'border border-white/[.09] text-zinc-400 hover:bg-white/[.05]'}`}>{id ? 'Suara langsung' : 'Realtime voice'}</button>
+    </div>
+    {voiceMode ? <RealtimeVoicePanel language={language} learnerContext={learnerContext}/> : <section className="panel flex min-h-[70vh] flex-col overflow-hidden rounded-2xl">
       <header className="flex items-center justify-between gap-3 border-b border-white/[.07] p-4 sm:p-5">
         <div className="flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-amber-400/10 text-amber-300"><Bot size={21}/></div><div><h1 className="font-semibold">FretWise AI Tutor</h1><p className="mt-0.5 text-[11px] text-zinc-500">{id ? 'Mentor gitar personal · Indonesia / English' : 'Personal guitar mentor · English / Indonesian'}</p></div></div>
         <div className="flex items-center gap-1">
@@ -150,7 +156,7 @@ export default function TutorPage({ assessmentResult, practiceHistory = [], onNa
         </div>
         <p className="mt-2 px-1 text-[10px] text-zinc-600">{id ? 'Enter untuk mengirim · Shift + Enter untuk baris baru' : 'Enter to send · Shift + Enter for a new line'}</p>
       </form>
-    </section>
+    </section>}
 
     <aside className="space-y-4">
       <section className="panel rounded-2xl p-4">
