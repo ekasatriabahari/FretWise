@@ -21,7 +21,7 @@ function makeGreeting(language, assessmentResult, adaptive) {
   return `Hi! I'm FretWise, your guitar mentor. We'll connect notes, chords, and melodies instead of just memorizing shapes.${score}${focus} What would you like to work on today?`
 }
 
-export default function TutorPage({ assessmentResult, practiceHistory = [], onNavigate }) {
+export default function TutorPage({ assessmentResult, practiceHistory = [], latestPitchAnalysis = null, onNavigate }) {
   const { language } = useLanguage()
   const id = language === 'id'
   const adaptive = analyzeLearningProgress(practiceHistory, language)
@@ -34,6 +34,7 @@ export default function TutorPage({ assessmentResult, practiceHistory = [], onNa
     assessmentPillars: pillars,
     adaptiveFocus: adaptive.hasData ? adaptive.title : null,
     recentPractice: practiceHistory.slice(0, 5).map(item => ({ type: item.type, score: item.score, total: item.total })),
+    latestPitchAnalysis,
   }
   const [messages, setMessages] = useState(() => [{ role: 'assistant', content: makeGreeting(language, assessmentResult, adaptive) }])
   const [draft, setDraft] = useState('')
@@ -128,7 +129,7 @@ export default function TutorPage({ assessmentResult, practiceHistory = [], onNa
       <button onClick={() => setVoiceMode(false)} className={`rounded-lg px-3 py-2 text-xs font-medium ${!voiceMode ? 'bg-amber-400 text-[#17130a]' : 'border border-white/[.09] text-zinc-400 hover:bg-white/[.05]'}`}>{id ? 'Chat teks' : 'Text chat'}</button>
       <button onClick={() => setVoiceMode(true)} className={`rounded-lg px-3 py-2 text-xs font-medium ${voiceMode ? 'bg-amber-400 text-[#17130a]' : 'border border-white/[.09] text-zinc-400 hover:bg-white/[.05]'}`}>{id ? 'Suara langsung' : 'Realtime voice'}</button>
     </div>
-    {voiceMode ? <RealtimeVoicePanel language={language} learnerContext={learnerContext}/> : <section className="panel flex min-h-[70vh] flex-col overflow-hidden rounded-2xl">
+    {voiceMode ? <RealtimeVoicePanel language={language} learnerContext={learnerContext} latestPitchAnalysis={latestPitchAnalysis}/> : <section className="panel flex min-h-[70vh] flex-col overflow-hidden rounded-2xl">
       <header className="flex items-center justify-between gap-3 border-b border-white/[.07] p-4 sm:p-5">
         <div className="flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-amber-400/10 text-amber-300"><Bot size={21}/></div><div><h1 className="font-semibold">FretWise AI Tutor</h1><p className="mt-0.5 text-[11px] text-zinc-500">{id ? 'Mentor gitar personal · Indonesia / English' : 'Personal guitar mentor · English / Indonesian'}</p></div></div>
         <div className="flex items-center gap-1">
@@ -136,6 +137,7 @@ export default function TutorPage({ assessmentResult, practiceHistory = [], onNa
           <button onClick={resetChat} disabled={sending} title={id ? 'Mulai percakapan baru' : 'New conversation'} className="rounded-lg p-2 text-zinc-400 hover:bg-white/[.06] disabled:opacity-40"><Trash2 size={16}/></button>
         </div>
       </header>
+        {latestPitchAnalysis && <div className="mx-4 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-400/20 bg-blue-400/[.05] px-4 py-3 sm:mx-6"><div><div className="text-[10px] font-semibold uppercase tracking-wider text-blue-300">{id ? 'Hasil analisis nada terakhir' : 'Latest pitch analysis'}</div><div className="mt-1 text-sm font-semibold text-zinc-100">{latestPitchAnalysis.note}{latestPitchAnalysis.octave} <span className="text-xs font-normal text-zinc-400">· {latestPitchAnalysis.frequency} Hz · {latestPitchAnalysis.cents > 0 ? '+' : ''}{latestPitchAnalysis.cents} cents</span></div><p className="mt-1 text-[10px] text-zinc-500">{id ? 'Estimasi monofonik dari Practice Lab · belum diverifikasi secara musikal' : 'Monophonic estimate from Practice Lab · not independently verified'}</p></div><button onClick={() => sendMessage(id ? 'Tolong jelaskan hasil analisis nada terakhir saya dan berikan satu latihan untuk memperbaiki intonasi.' : 'Please explain my latest pitch analysis and give me one exercise to improve intonation.')} disabled={sending} className="rounded-lg border border-blue-400/25 px-3 py-2 text-xs text-blue-200 hover:bg-blue-400/10 disabled:opacity-40">{id ? 'Bahas hasil ini' : 'Discuss this reading'}</button></div>}
       <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4 sm:p-6">
         <div className="mx-auto max-w-xl rounded-xl border border-amber-400/15 bg-amber-400/[.04] px-4 py-3 text-center text-xs leading-5 text-zinc-400">{id ? 'Tanyakan teori, minta contoh, atau minta tutor menyusun latihan. Jawaban suara menggunakan fitur text-to-speech browser.' : 'Ask about theory, request examples, or ask for a practice plan. Spoken replies use browser text-to-speech.'}</div>
         {messages.map((message, index) => <div key={index} className={`flex items-start gap-2.5 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
